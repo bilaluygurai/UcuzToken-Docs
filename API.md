@@ -1,298 +1,115 @@
-# API Documentation
+# API Referansı
 
-## Base URL
-```
-https://api.ucuztoken.com/v1
-```
+UcuzToken, Anthropic ve OpenAI API'leriyle uyumlu uç noktalar sunar. Mevcut SDK'larınızı ve araçlarınızı yalnızca adres ve anahtar değiştirerek kullanabilirsiniz.
 
-## Authentication
+## Adresler
 
-All API requests require authentication using an API key. Include your API key in the request headers.
+| Uyumluluk | Base URL |
+|---|---|
+| Anthropic (Messages API) | `https://api.ucuztoken.com` |
+| OpenAI (Chat Completions, Responses) | `https://api.ucuztoken.com/v1` |
 
-### Claude API
-```
-X-API-Key: YOUR_API_KEY
-```
+## Kimlik doğrulama
 
-### GPT API
-```
-Authorization: Bearer YOUR_API_KEY
-```
+API anahtarınız panelde **API Anahtarları** sayfasında oluşturulur ve `sk-` ile başlar. İsteklerde şu başlıklardan biriyle gönderilir:
 
-### Gemini API
 ```
-X-API-Key: YOUR_API_KEY
+x-api-key: sk-ANAHTARINIZ                # Anthropic uyumlu istekler
+Authorization: Bearer sk-ANAHTARINIZ     # OpenAI uyumlu istekler (Anthropic'te de kabul edilir)
 ```
 
----
+Her anahtar bir **gruba** bağlıdır. Grup, anahtarın erişebildiği modelleri ve fiyat katsayısını belirler.
 
-## Endpoints
+## Uç noktalar
 
-### 1. Claude API
+| Yöntem | Yol | Açıklama |
+|---|---|---|
+| `POST` | `/v1/messages` | Anthropic Messages API (Claude Code bunu kullanır) |
+| `POST` | `/v1/chat/completions` | OpenAI Chat Completions (Cursor ve çoğu araç) |
+| `POST` | `/v1/responses` | OpenAI Responses API (Codex CLI) |
+| `GET` | `/v1/models` | Anahtarınızın erişebildiği modeller (bakiye harcamaz) |
 
-#### Messages Endpoint
-**POST** `/messages`
+Akış (streaming) tüm üretim uç noktalarında desteklenir: Anthropic'te `"stream": true`, OpenAI'da `"stream": true`.
 
-Create a message with Claude models.
+### Örnek: Messages
 
-**Headers:**
-```
-Content-Type: application/json
-X-API-Key: YOUR_API_KEY
-anthropic-version: 2023-06-01
-```
-
-**Request Body:**
-```json
-{
-  "model": "claude-3-5-sonnet-20241022",
-  "max_tokens": 1024,
-  "messages": [
-    {
-      "role": "user",
-      "content": "Your message here"
-    }
-  ]
-}
+```bash
+curl https://api.ucuztoken.com/v1/messages \
+  -H "x-api-key: sk-ANAHTARINIZ" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 1024,
+    "messages": [{"role": "user", "content": "Merhaba!"}]
+  }'
 ```
 
-**Available Models:**
-- `claude-3-5-sonnet-20241022`
-- `claude-3-5-haiku-20241022`
-- `claude-3-opus-20240229`
-- `claude-3-sonnet-20240229`
-- `claude-3-haiku-20240307`
+### Örnek: Chat Completions
 
-**Response:**
-```json
-{
-  "id": "msg_xxx",
-  "type": "message",
-  "role": "assistant",
-  "content": [
-    {
-      "type": "text",
-      "text": "Response text here"
-    }
-  ],
-  "model": "claude-3-5-sonnet-20241022",
-  "usage": {
-    "input_tokens": 10,
-    "output_tokens": 20
-  }
-}
+```bash
+curl https://api.ucuztoken.com/v1/chat/completions \
+  -H "Authorization: Bearer sk-ANAHTARINIZ" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "gpt-6.2-sol",
+    "messages": [{"role": "user", "content": "Merhaba!"}]
+  }'
 ```
 
----
+### Örnek: Responses
 
-### 2. GPT API
-
-#### Chat Completions Endpoint
-**POST** `/chat/completions`
-
-Create a chat completion with GPT models.
-
-**Headers:**
-```
-Content-Type: application/json
-Authorization: Bearer YOUR_API_KEY
+```bash
+curl https://api.ucuztoken.com/v1/responses \
+  -H "Authorization: Bearer sk-ANAHTARINIZ" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "gpt-6.2-sol",
+    "input": "Merhaba!"
+  }'
 ```
 
-**Request Body:**
-```json
-{
-  "model": "gpt-4",
-  "messages": [
-    {
-      "role": "user",
-      "content": "Your message here"
-    }
-  ],
-  "temperature": 0.7,
-  "max_tokens": 1000
-}
-```
+## Modeller
 
-**Available Models:**
-- `gpt-4`
-- `gpt-4-turbo`
-- `gpt-4-turbo-preview`
-- `gpt-3.5-turbo`
-- `gpt-3.5-turbo-16k`
+Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın erişebildiği kesin liste için `GET /v1/models` isteği atın veya paneldeki model sayfasına bakın. Sık kullanılan model kimlikleri:
 
-**Response:**
-```json
-{
-  "id": "chatcmpl-xxx",
-  "object": "chat.completion",
-  "created": 1234567890,
-  "model": "gpt-4",
-  "choices": [
-    {
-      "index": 0,
-      "message": {
-        "role": "assistant",
-        "content": "Response text here"
-      },
-      "finish_reason": "stop"
-    }
-  ],
-  "usage": {
-    "prompt_tokens": 10,
-    "completion_tokens": 20,
-    "total_tokens": 30
-  }
-}
-```
+| Grup | Model kimlikleri (örnek) |
+|---|---|
+| Claude Kiro, Claude MAX Tam Güç | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-4-5` |
+| Codex Pro | `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-5.6-luna` |
+| Grok Build | `grok-4.7`, `grok-4.6`, `grok-4.5` |
+| Deepseek | `deepseek-v4-pro`, `deepseek-v4.1-flash` |
+| GLM | `glm-5.3`, `glm-5.3-flash` |
 
----
+## Ücretlendirme
 
-### 3. Gemini API
+- Her istek, modelin **resmi API fiyatı × grup katsayısı** kadar bakiyeden düşer.
+- Girdi ve çıktı tokenları ayrı ayrı, modelin resmi fiyatıyla hesaplanır.
+- Önbellekten okunan girdi tokenları **yarı fiyatına** hesaplanır.
+- Panelin **Kullanım** sayfasında her isteğin modeli, token sayısı ve düşen tutarı görünür.
 
-#### Generate Content Endpoint
-**POST** `/models/{model}:generateContent`
+Grup katsayıları ve paketler: [README.md](README.md#fiyatlandırma) · [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
 
-Generate content with Gemini models.
+## Hatalar
 
-**Headers:**
-```
-Content-Type: application/json
-X-API-Key: YOUR_API_KEY
-```
+Hatalar, kullandığınız uyumlu API'nin standart hata biçiminde döner (Anthropic veya OpenAI).
 
-**Request Body:**
-```json
-{
-  "contents": [
-    {
-      "parts": [
-        {
-          "text": "Your message here"
-        }
-      ]
-    }
-  ],
-  "generationConfig": {
-    "temperature": 0.7,
-    "maxOutputTokens": 1000
-  }
-}
-```
+| Kod | Anlamı | Ne yapmalı? |
+|---|---|---|
+| `400` | İstek hatalı (eksik alan, geçersiz parametre) | İstek gövdesini kontrol edin |
+| `401` | Anahtar yok veya geçersiz | Anahtarı ve başlığı kontrol edin; gerekirse yeni anahtar oluşturun |
+| `403` | Anahtar bu modele veya işleme yetkili değil, ya da bakiye yetersiz | Modelin anahtarınızın grubunda olduğunu ve bakiyenizi kontrol edin |
+| `404` | Yol veya model bulunamadı | Adresi ve model kimliğini kontrol edin |
+| `429` | Çok fazla istek | Kısa bir süre bekleyip tekrar deneyin (üstel geri çekilme önerilir) |
+| `5xx` | Geçici sunucu veya sağlayıcı hatası | Tekrar deneyin; sürerse destekle iletişime geçin |
 
-**Available Models:**
-- `gemini-pro`
-- `gemini-pro-vision`
-- `gemini-1.5-pro`
-- `gemini-1.5-flash`
+## İyi uygulamalar
 
-**Response:**
-```json
-{
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "text": "Response text here"
-          }
-        ]
-      },
-      "finishReason": "STOP"
-    }
-  ],
-  "usageMetadata": {
-    "promptTokenCount": 10,
-    "candidatesTokenCount": 20,
-    "totalTokenCount": 30
-  }
-}
-```
+- Anahtarınızı koda gömmeyin; ortam değişkeninde tutun (ör. `UCUZTOKEN_API_KEY`). Git'e göndermeyin.
+- Bir anahtar sızdıysa panelden silip yenisini oluşturun.
+- Farklı projeler için ayrı anahtarlar kullanın; harcamayı panelde anahtar bazında görürsünüz.
+- `429` ve `5xx` yanıtlarında üstel geri çekilmeyle (1 sn, 2 sn, 4 sn…) yeniden deneyin.
 
----
+## Destek
 
-## Error Responses
-
-All endpoints return standard HTTP status codes and error messages.
-
-### Error Format
-```json
-{
-  "error": {
-    "message": "Error description",
-    "type": "error_type",
-    "code": "error_code"
-  }
-}
-```
-
-### Common Status Codes
-
-| Code | Description |
-|------|-------------|
-| 200 | Success |
-| 400 | Bad Request - Invalid parameters |
-| 401 | Unauthorized - Invalid API key |
-| 402 | Payment Required - Insufficient credits |
-| 429 | Too Many Requests - Rate limit exceeded (should not happen with UcuzToken) |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
-
----
-
-## Rate Limits
-
-**UcuzToken does NOT impose rate limits.** You can make as many requests as your credit allows.
-
----
-
-## Credit Consumption
-
-Credits are consumed based on token usage:
-- **Input tokens**: Tokens in your request
-- **Output tokens**: Tokens in the response
-
-Different models have different pricing per token. Check your dashboard for real-time credit balance.
-
----
-
-## Best Practices
-
-1. **Store API Keys Securely**
-   - Never commit API keys to version control
-   - Use environment variables
-   - Rotate keys periodically
-
-2. **Handle Errors Gracefully**
-   - Implement exponential backoff for retries
-   - Check error messages for specific issues
-   - Monitor credit balance regularly
-
-3. **Optimize Token Usage**
-   - Keep prompts concise
-   - Use appropriate max_tokens limits
-   - Choose the right model for your use case
-
-4. **Monitor Usage**
-   - Check your dashboard regularly
-   - Set up alerts for low credit
-   - Track which applications consume most credits
-
----
-
-## Support
-
-For API issues or questions:
-- **WhatsApp**: 24/7 support
-- **Website**: [ucuztoken.com](https://ucuztoken.com)
-- **Email**: Available on website
-
----
-
-## Changelog
-
-### v1.0.0 (Current)
-- Initial release
-- Support for Claude, GPT, and Gemini APIs
-- Unified authentication
-- Credit-based billing
-- No rate limits
+WhatsApp: [wa.me/905398920930](https://wa.me/905398920930) · E-posta: ucuztoken@gmail.com · Rehberler: [ucuztoken.com/rehber](https://ucuztoken.com/rehber)
