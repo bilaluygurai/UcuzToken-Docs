@@ -1,67 +1,32 @@
-# Contributing to UcuzToken Documentation
+# Katkı rehberi
 
-Thank you for your interest in contributing to UcuzToken documentation!
+Dokümanda bir hata, eksik veya artık çalışmayan bir örnek gördüyseniz düzeltmenize seviniriz.
 
-## 🤝 How to Contribute
+## Hata bildirme
 
-### Reporting Issues
-If you find any errors or have suggestions:
-1. Check existing issues first
-2. Create a new issue with detailed description
-3. Include examples if applicable
+[Yeni bir issue açın](https://github.com/bilaluygurai/UcuzToken-Docs/issues/new) ve şunları yazın:
 
-### Documentation Improvements
-We welcome improvements to:
-- Code examples
-- Translations
-- API documentation
-- Usage guides
-- Error handling examples
+- Hangi sayfa veya hangi örnek
+- Ne yaptınız, ne oldu (hata kodu ve mesajı)
+- Kullandığınız araç ve sürümü
 
-### Submitting Changes
+> [!WARNING]
+> API anahtarınızı issue'ya, ekran görüntüsüne veya koda koymayın. Yanlışlıkla paylaştıysanız anahtarı panelden hemen silin.
 
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/improvement`)
-3. Make your changes
-4. Test all code examples
-5. Commit your changes (`git commit -m 'Add: description'`)
-6. Push to the branch (`git push origin feature/improvement`)
-7. Open a Pull Request
+Hesap, ödeme ve bakiye soruları için issue yerine [WhatsApp](https://wa.me/905398920930) veya ucuztoken@gmail.com adresini kullanın.
 
-## 📝 Guidelines
+## Değişiklik gönderme
 
-### Code Examples
-- Ensure all code examples work
-- Include error handling
-- Add comments for complex logic
-- Follow language-specific best practices
+1. Depoyu fork'layın ve yeni bir dal açın.
+2. Değişikliği yapın. Kod örneği eklediyseniz çalıştırıp deneyin.
+3. Ne değiştiğini kısaca anlatan bir pull request açın.
 
-### Documentation Style
-- Use clear, concise language
-- Include both Turkish and English versions
-- Add code examples where applicable
-- Keep formatting consistent
+## Yazım
 
-### Commit Messages
-Use conventional commits:
-- `Add: new feature or example`
-- `Fix: bug fix or correction`
-- `Update: improvement to existing content`
-- `Docs: documentation only changes`
+- Kısa ve düz cümleler kullanın.
+- Örneklerde anahtar yerine `sk-ANAHTARINIZ` veya `UCUZTOKEN_API_KEY` yazın.
+- `README.md` içindeki fiyat veya katsayı değişirse `README.en.md` dosyasını da güncelleyin.
 
-## 🌍 Translations
+---
 
-We welcome translations to other languages. Please:
-1. Create a new file with language code (e.g., `README.de.md`)
-2. Translate all content accurately
-3. Maintain the same structure
-4. Submit a PR
-
-## 📞 Questions?
-
-Contact us via:
-- WhatsApp support
-- GitHub Issues
-- [ucuztoken.com](https://ucuztoken.com)
-
-Thank you for helping improve UcuzToken documentation!
+*Contributions in English are welcome too: open an issue or a pull request. Never include your API key.*

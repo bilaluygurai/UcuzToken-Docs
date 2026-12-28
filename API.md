@@ -29,7 +29,7 @@ Her anahtar bir **gruba** bağlıdır. Grup, anahtarın erişebildiği modelleri
 | `POST` | `/v1/responses` | OpenAI Responses API (Codex CLI) |
 | `GET` | `/v1/models` | Anahtarınızın erişebildiği modeller (bakiye harcamaz) |
 
-Akış (streaming) tüm üretim uç noktalarında desteklenir: Anthropic'te `"stream": true`, OpenAI'da `"stream": true`.
+Akış (streaming) tüm üretim uç noktalarında desteklenir: istek gövdesine `"stream": true` ekleyin.
 
 ### Örnek: Messages
 
@@ -75,17 +75,18 @@ Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın
 
 | Grup | Model kimlikleri (örnek) |
 |---|---|
-| Claude Kiro, Claude MAX Tam Güç | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-4-5` |
+| Claude Kiro, Claude MAX Resmi Plan | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-4-5` |
 | Codex Pro | `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-5.6-luna` |
 | Grok Build | `grok-4.7`, `grok-4.6`, `grok-4.5` |
 | Deepseek | `deepseek-v4-pro`, `deepseek-v4.1-flash` |
 | GLM | `glm-5.3`, `glm-5.3-flash` |
+| Minimax, Kimi Code, Gemini | Kesin kimlikler için `GET /v1/models` |
 
 ## Ücretlendirme
 
-- Her istek, modelin **resmi API fiyatı × grup katsayısı** kadar bakiyeden düşer.
-- Girdi ve çıktı tokenları ayrı ayrı, modelin resmi fiyatıyla hesaplanır.
-- Önbellekten okunan girdi tokenları **yarı fiyatına** hesaplanır.
+- Her istek, modelin **API liste fiyatı × grup katsayısı** kadar bakiyeden düşer.
+- Girdi ve çıktı tokenları ayrı ayrı, modelin liste fiyatıyla hesaplanır.
+- Önbellekten okunan girdi tokenları normal girdiden belirgin biçimde ucuzdur; oran modele göre değişir.
 - Panelin **Kullanım** sayfasında her isteğin modeli, token sayısı ve düşen tutarı görünür.
 
 Grup katsayıları ve paketler: [README.md](README.md#fiyatlandırma) · [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)

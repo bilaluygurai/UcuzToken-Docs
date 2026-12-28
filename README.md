@@ -1,34 +1,42 @@
-# UcuzToken Dokümantasyonu
+<p align="center">
+  <a href="https://ucuztoken.com"><img src="assets/ucuztoken.svg" width="88" height="88" alt="UcuzToken"></a>
+</p>
 
-[![Website](https://img.shields.io/badge/site-ucuztoken.com-2563EB)](https://ucuztoken.com)
-[![Rehberler](https://img.shields.io/badge/rehberler-ucuztoken.com%2Frehber-2563EB)](https://ucuztoken.com/rehber)
+<h1 align="center">UcuzToken Dokümantasyonu</h1>
 
-**Claude, GPT, Gemini ve daha fazlasına Türkiye'den tek API anahtarıyla, resmi fiyatın çok altında erişim.**
-TL ile ödeme, abonelik yok, bakiye süresiz.
+<p align="center">
+  Claude, GPT, Gemini ve daha fazlasına Türkiye'den uygun fiyatlı API erişimi.<br>
+  TL ile ödeme · abonelik yok · bakiye süresiz
+</p>
 
-[Türkçe](#türkçe) · [English](#english)
+<p align="center">
+  <a href="https://ucuztoken.com/register"><b>Hesap aç</b></a> ·
+  <a href="https://ucuztoken.com/rehber"><b>Kurulum rehberleri</b></a> ·
+  <a href="API.md"><b>API referansı</b></a> ·
+  <a href="EXAMPLES.md"><b>Kod örnekleri</b></a> ·
+  <a href="README.en.md"><b>English</b></a>
+</p>
 
 ---
 
-## Türkçe
+UcuzToken, yapay zekâ modellerine tek hesaptan erişmenizi sağlayan bir API geçididir. Claude Code, Codex CLI ve Cursor gibi alıştığınız araçlarla çalışır; yalnızca adresi ve anahtarı değiştirirsiniz.
 
-### UcuzToken nedir?
+**İçindekiler:** [Hızlı başlangıç](#hızlı-başlangıç) · [Bağlantı bilgileri](#bağlantı-bilgileri) · [Araç kurulumu](#araç-kurulumu) · [Gruplar ve modeller](#gruplar-ve-modeller) · [Fiyatlandırma](#fiyatlandırma) · [Sorun giderme](#sorun-giderme) · [Sık sorulanlar](#sık-sorulan-sorular) · [Destek](#destek)
 
-UcuzToken, yapay zekâ modellerine tek bir API anahtarıyla erişmenizi sağlayan bir API geçididir. Claude Code, Codex CLI, Cursor ve VS Code gibi alıştığınız araçlarla çalışır; kodunuzda sadece adresi ve anahtarı değiştirmeniz yeterlidir.
+## Hızlı başlangıç
 
-- **Tek anahtar, çok model:** Claude, GPT, Grok, DeepSeek, GLM ve Gemini.
-- **Kullandığın kadar öde:** Bakiye yüklersiniz, her istek bakiyeden düşer. Abonelik yok, bakiye süresiz.
-- **TL ile ödeme ve Türkçe destek.**
-- **Şeffaf kullanım:** Panelde her isteğin modelini, token sayısını ve düşen tutarı görürsünüz.
+1. **Hesap açın:** [ucuztoken.com/register](https://ucuztoken.com/register), ücretsizdir.
+2. **Bakiye yükleyin:** [Fiyatlar](https://ucuztoken.com/#fiyat) bölümünden paket seçip WhatsApp üzerinden TL ile ödeyin. Bakiye ortalama 10 dakikada hesabınıza geçer.
+3. **Anahtar oluşturun:** Panelde **API Anahtarları → Anahtar oluştur** deyin ve bir grup seçin. Claude için *Claude Kiro*, GPT için *Codex Pro* ile başlayabilirsiniz.
+4. **Deneyin:** Aşağıdaki istek anahtarınızı kontrol eder ve bakiye harcamaz.
 
-### Hızlı başlangıç
+```bash
+curl https://api.ucuztoken.com/v1/models -H "Authorization: Bearer sk-ANAHTARINIZ"
+```
 
-1. [ucuztoken.com](https://ucuztoken.com/register) üzerinden ücretsiz hesap açın.
-2. [Fiyatlar](https://ucuztoken.com/#fiyat) bölümünden paket seçip WhatsApp üzerinden TL ile ödeyin. Bakiye ortalama 10 dakikada hesabınıza geçer.
-3. Panelde **API Anahtarları → Anahtar oluştur** deyin ve bir grup seçin (ör. Claude için *Claude Kiro*, GPT için *Codex Pro*).
-4. Anahtarınızı aracınıza veya kodunuza girin.
+Model listesi geldiyse anahtarınız hazır demektir.
 
-### Bağlantı bilgileri
+## Bağlantı bilgileri
 
 | Kullanım | Base URL | Kimlik doğrulama |
 |---|---|---|
@@ -36,17 +44,12 @@ UcuzToken, yapay zekâ modellerine tek bir API anahtarıyla erişmenizi sağlaya
 | OpenAI uyumlu (Cursor, OpenAI SDK, çoğu araç) | `https://api.ucuztoken.com/v1` | `Authorization: Bearer sk-...` |
 | Codex CLI | `https://api.ucuztoken.com` (`wire_api = "responses"`) | `~/.codex/auth.json` |
 
-> Anthropic SDK ve Claude Code adresin sonuna `/v1` eklememenizi ister; `/v1/messages` yolunu kendileri ekler.
+> [!IMPORTANT]
+> Claude Code ve Anthropic SDK'da adresin sonuna `/v1` eklemeyin; bu yolu kendileri ekler. OpenAI uyumlu araçlarda ise `/v1` gerekir.
 
-Anahtarınızı test etmek için (bakiye harcamaz):
+## Araç kurulumu
 
-```bash
-curl https://api.ucuztoken.com/v1/models -H "Authorization: Bearer sk-ANAHTARINIZ"
-```
-
-### Araç rehberleri
-
-Adım adım, Windows / macOS / Linux için:
+Windows, macOS ve Linux için adım adım rehberler:
 
 | Araç | Rehber |
 |---|---|
@@ -54,9 +57,9 @@ Adım adım, Windows / macOS / Linux için:
 | Codex CLI | [ucuztoken.com/rehber/codex-cli](https://ucuztoken.com/rehber/codex-cli) |
 | Cursor | [ucuztoken.com/rehber/cursor](https://ucuztoken.com/rehber/cursor) |
 | Diğer araçlar (Antigravity, Windsurf, Zed, JetBrains…) | [ucuztoken.com/rehber](https://ucuztoken.com/rehber#diger) |
-| Maliyeti düşürme | [ucuztoken.com/rehber/tasarruf](https://ucuztoken.com/rehber/tasarruf) |
+| Bakiyeyi uzun kullanma | [ucuztoken.com/rehber/tasarruf](https://ucuztoken.com/rehber/tasarruf) |
 
-Kısa örnek, Claude Code için `~/.claude/settings.json` (Windows: `%USERPROFILE%\.claude\settings.json`):
+Claude Code için kısa yol, `~/.claude/settings.json` (Windows: `%USERPROFILE%\.claude\settings.json`):
 
 ```json
 {
@@ -68,75 +71,78 @@ Kısa örnek, Claude Code için `~/.claude/settings.json` (Windows: `%USERPROFIL
 }
 ```
 
-### Kod örnekleri
+Kendi uygulamanız için Python, Node.js ve curl örnekleri: [EXAMPLES.md](EXAMPLES.md)
 
-Python, Node.js ve curl örnekleri: **[EXAMPLES.md](EXAMPLES.md)**
-Uç noktalar, modeller ve hata kodları: **[API.md](API.md)**
+## Gruplar ve modeller
 
-### Fiyatlandırma
+Her anahtar bir gruba bağlıdır. Grup, anahtarın hangi modelleri açtığını ve bakiyenizin ne hızda düştüğünü belirler. Birden fazla model ailesi kullanacaksanız her biri için ayrı anahtar oluşturun; hepsi aynı bakiyeden harcar.
 
-Bakiye paketleri tek seferliktir:
+| Grup | Sağlayıcı | Modeller | Katsayı |
+|---|---|---|---|
+| Claude Kiro | Anthropic | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 4.5 | 1,3x |
+| Codex Pro | OpenAI | GPT-6.2, GPT-6.1, GPT-6 Astra, GPT-5.6 | 1,5x |
+| Grok Build | xAI | Grok 4.7, 4.6, 4.5 | 1,95x |
+| Deepseek | DeepSeek | DeepSeek V4 Pro, V4.1 Flash | 3x |
+| GLM | Zhipu | GLM-5.3, GLM-5.3 Flash | 4x |
+| Minimax | MiniMax | MiniMax M3 | 4x |
+| Kimi Code | Moonshot AI | Kimi K3.1 Pro | 4x |
+| Gemini | Google | Gemini 3.1 Pro, 3.5 Flash, 2.5 Pro | 4,9x |
+| Claude MAX Resmi Plan | Anthropic | Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 4.5 | 13x |
 
-| Paket | Fiyat | Bakiye |
+Modeller zamanla güncellenir. Anahtarınızın açtığı kesin liste için `GET /v1/models` isteği atın.
+
+## Fiyatlandırma
+
+Paketler tek seferliktir, abonelik yoktur:
+
+| Paket | Fiyat | Yüklenen bakiye | Claude Kiro ile yaklaşık kullanım |
+|---|---|---|---|
+| Başlangıç | 250 TL | 100 $ | 77 $ |
+| Bireysel | 450 TL | 200 $ | 154 $ |
+| Üretici | 650 TL | 300 $ | 231 $ |
+| Profesyonel | 700 TL | 400 $ | 308 $ |
+| Ekip | 850 TL | 500 $ | 385 $ |
+| Kurumsal | 1.700 TL | 1000 $ | 769 $ |
+
+Her istek, modelin **API liste fiyatı × grup katsayısı** kadar bakiyeden düşer. Örneğin liste fiyatı 1 $ tutan bir istek Claude Kiro grubunda bakiyenizden 1,30 $ düşürür. Önbellekten okunan girdi tokenları normal girdiden belirgin biçimde ucuzdur; oran modele göre değişir.
+
+Her isteğin modelini, token sayısını ve düşen tutarı panelin **Kullanım** sayfasında görürsünüz. Güncel paketler ve katsayılar: [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
+
+## Sorun giderme
+
+| Belirti | Olası neden | Çözüm |
 |---|---|---|
-| Başlangıç | 250 TL | 100 $ |
-| Bireysel | 450 TL | 200 $ |
-| Üretici | 650 TL | 300 $ |
-| Profesyonel | 700 TL | 400 $ |
-| Ekip | 850 TL | 500 $ |
-| Kurumsal | 1.700 TL | 1000 $ |
+| `401` | Anahtar eksik veya yanlış kopyalanmış | Anahtarı panelden yeniden kopyalayın; başında `sk-` olmalı |
+| `403` ve `INSUFFICIENT_BALANCE` | Bakiye bitmiş | Bakiye yükleyin |
+| `403` (diğer) | Model, anahtarınızın grubunda yok | Doğru grupla yeni bir anahtar oluşturun |
+| `404` | Adres yanlış | `/v1` kuralını [bağlantı bilgilerinden](#bağlantı-bilgileri) kontrol edin |
+| Ayarı değiştirdim ama eskisi çalışıyor | Araç eski ayarı tutuyor | Terminali veya uygulamayı tamamen kapatıp açın |
 
-Her istek, modelin **resmi API fiyatı × anahtarınızın grup katsayısı** kadar bakiyeden düşer. Önbellekten okunan tokenlar yarı fiyatınadır.
+Bütün hata kodları: [API.md](API.md#hatalar)
 
-| Grup | Sağlayıcı | Katsayı |
-|---|---|---|
-| Claude Kiro | Anthropic | 1,3x |
-| Codex Pro | OpenAI | 1,5x |
-| Grok Build | xAI | 1,95x |
-| Deepseek | DeepSeek | 3x |
-| GLM | Zhipu | 3x |
-| Gemini | Google | 4,9x |
-| Claude MAX Tam Güç | Anthropic | 13x |
+## Sık sorulan sorular
 
-Güncel paketler, katsayılar ve kampanyalar için: [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
+**Kaç API anahtarı oluşturabilirim?**<br>
+İstediğiniz kadar. Tüm anahtarlar aynı bakiyeyi kullanır, her anahtar bir gruba bağlıdır.
 
-### Sık sorulan sorular
+**Bakiyem ne kadar dayanır?**<br>
+Kullandığınız modele ve gruba bağlıdır. Panelin ana sayfası, son günlerdeki kullanımınıza göre tahmini süreyi gösterir.
 
-**Kaç API anahtarı oluşturabilirim?**
-İstediğiniz kadar. Tüm anahtarlar aynı bakiyeyi kullanır; her anahtar bir gruba bağlıdır.
-
-**Bakiyem ne kadar dayanır?**
-Kullandığınız modele ve gruba bağlıdır. Panelin ana sayfası son 7 günlük kullanımınıza göre tahmini gün sayısını gösterir.
-
-**Ödemeden sonra bakiye ne zaman yüklenir?**
-Ortalama 10 dakika içinde.
-
-**Bakiyenin süresi dolar mı?**
+**Bakiyenin süresi dolar mı?**<br>
 Hayır, bakiye süresizdir.
 
-### Destek
+**Vazgeçersem ne olur?**<br>
+Aracınızdaki adresi ve anahtarı silmeniz yeter, eski ayarınıza dönersiniz.
 
-- Site: [ucuztoken.com](https://ucuztoken.com)
+## Destek
+
 - WhatsApp: [wa.me/905398920930](https://wa.me/905398920930)
 - E-posta: ucuztoken@gmail.com
+- Dokümanda hata mı gördünüz? [Katkı rehberine](CONTRIBUTING.md) bakın.
+
+> [!WARNING]
+> Destek yazarken veya hata bildirirken API anahtarınızı asla paylaşmayın.
 
 ---
 
-## English
-
-UcuzToken is an API gateway that gives you access to Claude, GPT, Gemini and more with a single API key, well below official prices. Pay once in TRY, no subscription, balance never expires.
-
-**Quick start:** sign up at [ucuztoken.com](https://ucuztoken.com/register), top up your balance, create an API key in the dashboard (each key belongs to a group), then point your tool at UcuzToken.
-
-| Use | Base URL | Auth |
-|---|---|---|
-| Anthropic-compatible (Claude Code, Anthropic SDK) | `https://api.ucuztoken.com` | `x-api-key: sk-...` |
-| OpenAI-compatible (Cursor, OpenAI SDK) | `https://api.ucuztoken.com/v1` | `Authorization: Bearer sk-...` |
-
-Each request is charged at the model's **official API price × your key's group multiplier**; cached input tokens are billed at half price. Setup guides (Turkish): [ucuztoken.com/rehber](https://ucuztoken.com/rehber). Code samples: [EXAMPLES.md](EXAMPLES.md). API reference: [API.md](API.md).
-
----
-
-UcuzToken is an independent service and is not affiliated with Anthropic, OpenAI or Google.
-
-© 2026 UcuzToken
+<sub>UcuzToken bağımsız bir hizmettir; Anthropic, OpenAI, Google veya diğer model sağlayıcılarıyla bağlantılı değildir. © 2026 UcuzToken</sub>
