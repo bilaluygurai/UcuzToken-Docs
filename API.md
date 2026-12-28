@@ -71,16 +71,17 @@ curl https://api.ucuztoken.com/v1/responses \
 
 ## Modeller
 
-Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın erişebildiği kesin liste için `GET /v1/models` isteği atın veya paneldeki model sayfasına bakın. Sık kullanılan model kimlikleri:
+Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın erişebildiği kesin liste için `GET /v1/models` isteği atın veya [ucuztoken.com/modeller](https://ucuztoken.com/modeller) sayfasına bakın. Sık kullanılan model kimlikleri:
 
 | Grup | Model kimlikleri (örnek) |
 |---|---|
-| Claude Kiro, Claude MAX Resmi Plan | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-4-5` |
-| Codex Pro | `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-5.6-luna` |
-| Grok Build | `grok-4.7`, `grok-4.6`, `grok-4.5` |
-| Deepseek | `deepseek-v4-pro`, `deepseek-v4.1-flash` |
+| Claude Kiro, Claude MAX Resmi Plan | `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-haiku-4-5` |
+| Codex Pro | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol` |
+| Grok Build | `grok-4.7`, `grok-4.6`, `grok-4.5`, `grok-build-0.1` |
+| Deepseek | `deepseek-v4-pro` |
 | GLM | `glm-5.3`, `glm-5.3-flash` |
-| Minimax, Kimi Code, Gemini | Kesin kimlikler için `GET /v1/models` |
+| Minimax | `minimax-m3` |
+| Kimi Code | `kimi-k3.1-pro` |
 
 ## Ücretlendirme
 

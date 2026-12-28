@@ -5,7 +5,7 @@
 <h1 align="center">UcuzToken Dokümantasyonu</h1>
 
 <p align="center">
-  Claude, GPT, Gemini ve daha fazlasına Türkiye'den uygun fiyatlı API erişimi.<br>
+  Claude, GPT, Grok ve daha fazlasına Türkiye'den uygun fiyatlı API erişimi.<br>
   TL ile ödeme · abonelik yok · bakiye süresiz
 </p>
 
@@ -79,17 +79,16 @@ Her anahtar bir gruba bağlıdır. Grup, anahtarın hangi modelleri açtığın�
 
 | Grup | Sağlayıcı | Modeller | Katsayı |
 |---|---|---|---|
-| Claude Kiro | Anthropic | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 4.5 | 1,3x |
-| Codex Pro | OpenAI | GPT-6.2, GPT-6.1, GPT-6 Astra, GPT-5.6 | 1,5x |
-| Grok Build | xAI | Grok 4.7, 4.6, 4.5 | 1,95x |
-| Deepseek | DeepSeek | DeepSeek V4 Pro, V4.1 Flash | 3x |
+| Claude Kiro | Anthropic | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | 1,3x |
+| Codex Pro | OpenAI | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Sol, GPT-6 Astra | 1,5x |
+| Grok Build | xAI | Grok 4.7, 4.6, 4.5, Grok Build 0.1 | 1,95x |
+| Deepseek | DeepSeek | DeepSeek V4 Pro | 3x |
 | GLM | Zhipu | GLM-5.3, GLM-5.3 Flash | 4x |
 | Minimax | MiniMax | MiniMax M3 | 4x |
 | Kimi Code | Moonshot AI | Kimi K3.1 Pro | 4x |
-| Gemini | Google | Gemini 3.1 Pro, 3.5 Flash, 2.5 Pro | 4,9x |
-| Claude MAX Resmi Plan | Anthropic | Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 4.5 | 13x |
+| Claude MAX Resmi Plan | Anthropic | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | 13x |
 
-Modeller zamanla güncellenir. Anahtarınızın açtığı kesin liste için `GET /v1/models` isteği atın.
+Modeller zamanla güncellenir. Tüm modeller ve 1 milyon token fiyatları: [ucuztoken.com/modeller](https://ucuztoken.com/modeller). Anahtarınızın açtığı kesin liste için `GET /v1/models` isteği atın.
 
 ## Fiyatlandırma
 

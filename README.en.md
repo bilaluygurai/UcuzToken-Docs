@@ -5,7 +5,7 @@
 <h1 align="center">UcuzToken Documentation</h1>
 
 <p align="center">
-  Affordable API access to Claude, GPT, Gemini and more, from Türkiye.<br>
+  Affordable API access to Claude, GPT, Grok and more, from Türkiye.<br>
   Pay in TRY · no subscription · balance never expires
 </p>
 
@@ -49,10 +49,9 @@ Each request is charged at the model's **API list price × your key's group mult
 | GLM | Zhipu | 4x |
 | Minimax | MiniMax | 4x |
 | Kimi Code | Moonshot AI | 4x |
-| Gemini | Google | 4.9x |
 | Claude MAX Resmi Plan | Anthropic | 13x |
 
-Every key belongs to one group, and all keys share the same balance. Current packages: [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
+Every key belongs to one group, and all keys share the same balance. All models and prices per 1M tokens: [ucuztoken.com/modeller](https://ucuztoken.com/modeller) (Turkish). Current packages: [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
 
 ## Support
 
