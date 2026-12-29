@@ -32,9 +32,9 @@ UcuzToken, yapay zekâ modellerine tek hesaptan erişmenizi sağlayan bir API ge
 
 ## CC Switch ile kurulum
 
-[CC Switch](https://github.com/farion1231/cc-switch/releases/latest), Claude Code ve Codex gibi araçların hangi adrese ve anahtara bağlanacağını tek pencereden ayarlayan ücretsiz, açık kaynak bir masaüstü programıdır. Komut yazmanız ya da ayar dosyası düzenlemeniz gerekmez.
+[CC Switch](https://ccswitch.io/en/download), Claude Code ve Codex gibi araçların hangi adrese ve anahtara bağlanacağını tek pencereden ayarlayan ücretsiz, açık kaynak bir masaüstü programıdır. Komut yazmanız ya da ayar dosyası düzenlemeniz gerekmez.
 
-**1. CC Switch'i kurun.** [Resmi indirme sayfasından](https://github.com/farion1231/cc-switch/releases/latest) işletim sisteminize uygun dosyayı indirin ve programı bir kez açın.
+**1. CC Switch'i kurun.** [Resmi indirme sayfasından](https://ccswitch.io/en/download) işletim sisteminize uygun dosyayı indirin ve programı bir kez açın.
 
 | Sistem | Dosya |
 |---|---|
@@ -59,7 +59,7 @@ UcuzToken, yapay zekâ modellerine tek hesaptan erişmenizi sağlayan bir API ge
 Resmi hesabınıza dönmek için CC Switch'te onun satırındaki üçgen düğmeye basın; mevcut ayarlarınız silinmez.
 
 > [!NOTE]
-> CC Switch'i UcuzToken yapmadı, bağımsız bir programdır. Yalnızca yukarıdaki sayfadan veya resmi sitesi [ccswitch.io](https://ccswitch.io) üzerinden indirin.
+> CC Switch'i UcuzToken yapmadı, bağımsız bir programdır. Yalnızca yukarıdaki sayfadan veya [GitHub sayfasından](https://github.com/farion1231/cc-switch/releases/latest) indirin.
 
 ## Elle kurulum
 

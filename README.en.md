@@ -24,9 +24,9 @@ UcuzToken is an API gateway that works with the tools you already use, such as C
 
 ## Setup with CC Switch
 
-[CC Switch](https://github.com/farion1231/cc-switch/releases/latest) is a free, open-source desktop app that sets which address and key Claude Code and Codex use. There are no commands to type and no config files to edit.
+[CC Switch](https://ccswitch.io/en/download) is a free, open-source desktop app that sets which address and key Claude Code and Codex use. There are no commands to type and no config files to edit.
 
-1. **Install CC Switch** from its [official releases page](https://github.com/farion1231/cc-switch/releases/latest) (Windows `.msi`, macOS `.dmg`, Linux `.deb`/`.rpm`/`.AppImage`) and open it once.
+1. **Install CC Switch** from its [official download page](https://ccswitch.io/en/download) (Windows `.msi`, macOS `.dmg`, Linux `.deb`/`.rpm`/`.AppImage`) and open it once.
 2. **Install Claude Code or Codex.** You can do it from the apps page in CC Switch. Skip this if you already have it.
 3. **Add UcuzToken.** On the dashboard home page, find the **Aracınızı bağlayın** (connect your tool) card, choose your tool and key, and press **CC Switch'e ekle** (add to CC Switch). Check that the address is `https://api.ucuztoken.com` and confirm the import. Your key is filled in for you.
 4. **Test it.** Open a new terminal, run `claude` or `codex` and ask something short.
