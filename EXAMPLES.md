@@ -1,6 +1,8 @@
 # Kod Örnekleri
 
-UcuzToken resmi Anthropic ve OpenAI SDK'larıyla çalışır; yalnızca adresi ve anahtarı değiştirmeniz yeterlidir.
+Bu sayfa kendi uygulamasını yazanlar içindir. UcuzToken resmi Anthropic ve OpenAI SDK'larıyla çalışır; yalnızca adresi ve anahtarı değiştirmeniz yeterlidir.
+
+> Claude Code veya Codex mi bağlayacaksınız? Kod gerekmez: [CC Switch ile kurulum](README.md#cc-switch-ile-kurulum)
 
 Örneklerde anahtar `UCUZTOKEN_API_KEY` ortam değişkeninden okunur:
 
@@ -207,4 +209,4 @@ except anthropic.AuthenticationError:
 
 ---
 
-Araç kurulumları (Claude Code, Codex CLI, Cursor): [ucuztoken.com/rehber](https://ucuztoken.com/rehber)
+Araç kurulumları (Claude Code, Codex CLI, Cursor): [README.md](README.md#cc-switch-ile-kurulum) · [ucuztoken.com/rehber](https://ucuztoken.com/rehber)

@@ -1,6 +1,6 @@
 # API Referansı
 
-UcuzToken, Anthropic ve OpenAI API'leriyle uyumlu uç noktalar sunar. Mevcut SDK'larınızı ve araçlarınızı yalnızca adres ve anahtar değiştirerek kullanabilirsiniz.
+UcuzToken, Anthropic ve OpenAI API'leriyle uyumlu uç noktalar sunar. Mevcut SDK'larınızı yalnızca adres ve anahtar değiştirerek kullanabilirsiniz. Claude Code ve Codex için kod yazmanız gerekmez: [CC Switch ile kurulum](README.md#cc-switch-ile-kurulum).
 
 ## Adresler
 
@@ -11,14 +11,14 @@ UcuzToken, Anthropic ve OpenAI API'leriyle uyumlu uç noktalar sunar. Mevcut SDK
 
 ## Kimlik doğrulama
 
-API anahtarınız panelde **API Anahtarları** sayfasında oluşturulur ve `sk-` ile başlar. İsteklerde şu başlıklardan biriyle gönderilir:
+API anahtarınız panelde **API anahtarları** sayfasında oluşturulur ve `sk-` ile başlar. İsteklerde şu başlıklardan biriyle gönderilir:
 
 ```
 x-api-key: sk-ANAHTARINIZ                # Anthropic uyumlu istekler
 Authorization: Bearer sk-ANAHTARINIZ     # OpenAI uyumlu istekler (Anthropic'te de kabul edilir)
 ```
 
-Her anahtar bir **gruba** bağlıdır. Grup, anahtarın erişebildiği modelleri ve fiyat katsayısını belirler.
+Her anahtar bir **gruba** bağlıdır. Grup, anahtarın erişebildiği modelleri ve bu modellerin fiyatını belirler.
 
 ## Uç noktalar
 
@@ -71,26 +71,29 @@ curl https://api.ucuztoken.com/v1/responses \
 
 ## Modeller
 
-Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın erişebildiği kesin liste için `GET /v1/models` isteği atın veya [ucuztoken.com/modeller](https://ucuztoken.com/modeller) sayfasına bakın. Sık kullanılan model kimlikleri:
+Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın erişebildiği kesin liste için `GET /v1/models` isteği atın veya [ucuztoken.com/modeller](https://ucuztoken.com/modeller) sayfasına bakın. 28 Aralık 2026 itibarıyla model kimlikleri:
 
-| Grup | Model kimlikleri (örnek) |
+| Grup | Model kimlikleri |
 |---|---|
-| Claude Kiro, Claude MAX Resmi Plan | `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-haiku-4-5` |
-| Codex Pro | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol` |
-| Grok Build | `grok-4.7`, `grok-4.6`, `grok-4.5`, `grok-build-0.1` |
-| Deepseek | `deepseek-v4-pro` |
+| Claude Kiro | `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`, `claude-opus-4-7`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-haiku-4-5` |
+| Codex Pro | `gpt-6-astra`, `gpt-6.2-astra`, `gpt-6.3-astra`, `gpt-5.6-sol`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.2-sol` |
+| Grok Build | `grok-4.5`, `grok-4.6`, `grok-4.7` |
+| Deepseek | `deepseek-v4-pro`, `deepseek-v4.1-flash` |
 | GLM | `glm-5.3`, `glm-5.3-flash` |
 | Minimax | `minimax-m3` |
 | Kimi Code | `kimi-k3.1-pro` |
+| Claude MAX Resmi Plan | `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-sonnet-5-6`, `claude-haiku-4-5`, `claude-haiku-5-5` |
+| Codex Pro Resmi Plan | `gpt-6-astra`, `gpt-6.2-astra`, `gpt-6.3-astra`, `gpt-5.6-sol`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.2-sol` |
 
 ## Ücretlendirme
 
-- Her istek, modelin **API liste fiyatı × grup katsayısı** kadar bakiyeden düşer.
-- Girdi ve çıktı tokenları ayrı ayrı, modelin liste fiyatıyla hesaplanır.
+- Fiyatı model ve anahtarınızın grubu belirler; tutar istek bitince bakiyenizden düşer.
+- Girdi ve çıktı tokenları ayrı fiyatlanır.
+- Çok uzun isteklerde (ör. GPT'de 272 bin tokenin üstü) fiyat artar; ayrıntısı [modeller sayfasında](https://ucuztoken.com/modeller).
 - Önbellekten okunan girdi tokenları normal girdiden belirgin biçimde ucuzdur; oran modele göre değişir.
 - Panelin **Kullanım** sayfasında her isteğin modeli, token sayısı ve düşen tutarı görünür.
 
-Grup katsayıları ve paketler: [README.md](README.md#fiyatlandırma) · [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
+Model fiyatları ve paketler: [README.md](README.md#modeller-ve-fiyatları) · [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
 
 ## Hatalar
 

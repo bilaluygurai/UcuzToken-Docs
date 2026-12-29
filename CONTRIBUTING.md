@@ -25,7 +25,7 @@ Hesap, ödeme ve bakiye soruları için issue yerine [WhatsApp](https://wa.me/90
 
 - Kısa ve düz cümleler kullanın.
 - Örneklerde anahtar yerine `sk-ANAHTARINIZ` veya `UCUZTOKEN_API_KEY` yazın.
-- `README.md` içindeki fiyat veya katsayı değişirse `README.en.md` dosyasını da güncelleyin.
+- `README.md` içindeki fiyat veya kurulum adımı değişirse `README.en.md` dosyasını da güncelleyin.
 
 ---
 
