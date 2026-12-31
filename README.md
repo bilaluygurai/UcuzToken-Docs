@@ -167,10 +167,10 @@ Bakiyenizden, yazdığınız (giriş) ve aldığınız (çıkış) her token iç
 | GPT-6.1 Sol | `gpt-6.1-sol` | Codex Pro | 0,30 $ | 1,50 $ |
 | Grok 4.7 | `grok-4.7` | Grok Build | 0,39 $ | 1,17 $ |
 | DeepSeek V4 Pro | `deepseek-v4-pro` | Deepseek | 0,40 $ | 1,19 $ |
-| GLM-5.3 | `glm-5.3` | GLM | 0,56 $ | 1,76 $ |
+| GLM-5.3 | `glm-5.3` | GLM | 0,42 $ | 1,32 $ |
 | MiniMax M3 | `minimax-m3` | Minimax | 0,12 $ | 0,48 $ |
 | Kimi K3.1 Pro | `kimi-k3.1-pro` | Kimi Code | 0,80 $ | 4,00 $ |
-| Opus 5.5 | `claude-opus-5-5` | Claude MAX Resmi Plan | 5,20 $ | 26,00 $ |
+| Opus 5.5 | `claude-opus-5-5` | Claude Resmi Plan | 5,20 $ | 26,00 $ |
 
 100 bin yalnızca fiyat ölçüsüdür, sınır değildir; 1 milyon token bunun 10 katıdır. Önbellekten okunan girdi çok daha ucuzdur. Çok uzun isteklerde fiyat artabilir. Fiyatlar 28 Aralık 2026 tarihlidir; bütün modeller, sınırları ve güncel fiyatlar: [ucuztoken.com/modeller](https://ucuztoken.com/modeller)
 
@@ -232,4 +232,4 @@ CC Switch'te resmi hesabınıza tek tıkla dönersiniz. Ayarı elle yaptıysanı
 
 ---
 
-<sub>UcuzToken bağımsız bir hizmettir; Anthropic, OpenAI, Google veya diğer model sağlayıcılarıyla bağlantılı değildir. © 2026 UcuzToken</sub>
+<sub>UcuzToken bağımsız bir hizmettir; Anthropic, OpenAI, Google veya diğer model sağlayıcılarıyla bağlantılı değildir. © 2027 UcuzToken</sub>

@@ -66,10 +66,10 @@ What is deducted from your balance per **100K tokens** for popular models:
 | GPT-6.1 Sol | `gpt-6.1-sol` | Codex Pro | $0.30 | $1.50 |
 | Grok 4.7 | `grok-4.7` | Grok Build | $0.39 | $1.17 |
 | DeepSeek V4 Pro | `deepseek-v4-pro` | Deepseek | $0.40 | $1.19 |
-| GLM-5.3 | `glm-5.3` | GLM | $0.56 | $1.76 |
+| GLM-5.3 | `glm-5.3` | GLM | $0.42 | $1.32 |
 | MiniMax M3 | `minimax-m3` | Minimax | $0.12 | $0.48 |
 | Kimi K3.1 Pro | `kimi-k3.1-pro` | Kimi Code | $0.80 | $4.00 |
-| Opus 5.5 | `claude-opus-5-5` | Claude MAX Resmi Plan | $5.20 | $26.00 |
+| Opus 5.5 | `claude-opus-5-5` | Claude Resmi Plan | $5.20 | $26.00 |
 
 100K is only the unit used for prices, not a limit. Cached input costs much less, and very long requests can cost more. Prices as of 28 December 2026. Every key belongs to one group, and all keys share the same balance. All models and current prices: [ucuztoken.com/modeller](https://ucuztoken.com/modeller) (Turkish). Packages: [ucuztoken.com/#fiyat](https://ucuztoken.com/#fiyat)
 
@@ -81,4 +81,4 @@ Never share your API key when asking for help.
 
 ---
 
-<sub>UcuzToken is an independent service and is not affiliated with Anthropic, OpenAI, Google or any other model provider. © 2026 UcuzToken</sub>
+<sub>UcuzToken is an independent service and is not affiliated with Anthropic, OpenAI, Google or any other model provider. © 2027 UcuzToken</sub>

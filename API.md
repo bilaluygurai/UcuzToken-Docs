@@ -82,7 +82,7 @@ Model listesi gruplara göre değişir ve zamanla güncellenir. Anahtarınızın
 | GLM | `glm-5.3`, `glm-5.3-flash` |
 | Minimax | `minimax-m3` |
 | Kimi Code | `kimi-k3.1-pro` |
-| Claude MAX Resmi Plan | `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-sonnet-5-6`, `claude-haiku-4-5`, `claude-haiku-5-5` |
+| Claude Resmi Plan | `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6`, `claude-sonnet-5`, `claude-sonnet-5-5`, `claude-sonnet-5-6`, `claude-haiku-4-5`, `claude-haiku-5-5` |
 | Codex Pro Resmi Plan | `gpt-6-astra`, `gpt-6.2-astra`, `gpt-6.3-astra`, `gpt-5.6-sol`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.2-sol` |
 
 ## Ücretlendirme
