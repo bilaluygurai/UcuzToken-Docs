@@ -187,7 +187,7 @@ Paketler tek seferliktir, abonelik yoktur, bakiyenin süresi dolmaz:
 | Üretici | 650 TL | 300 $ | +30 $ |
 | Profesyonel | 700 TL | 400 $ | +40 $ |
 | Ekip | 850 TL | 500 $ | +50 $ |
-| Kurumsal | 1.700 TL | 1.000 $ | +100 $ |
+| Kurumsal | 1.500 TL | 1.000 $ | +100 $ |
 
 **Örnek:** 100 $ bakiyeniz var. Claude Kiro grubunda Opus 5.5'e 100 bin token yazdınız (0,52 $), 100 bin token yanıt aldınız (2,60 $). Geriye 96,88 $ kalır.
 
